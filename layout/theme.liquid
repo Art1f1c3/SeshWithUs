@@ -77,6 +77,12 @@
 
   {{ content_for_header }}
 
+<!-- walnut-checkout:start -->
+<script src="https://app.walnutcheckout.com/js/checkout/inject.js" defer></script>
+{% if customer %}
+<script>window.WalnutCheckoutCustomer={firstName:{{ customer.first_name | json }},lastName:{{ customer.last_name | json }},email:{{ customer.email | json }},phone:{{ customer.phone | json }}};</script>
+{% endif %}
+<!-- walnut-checkout:end -->
 </head>
 
 <body id="{{ page_title | handle }}" class="{% if customer %}customer-logged-in {% endif %}template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }}" >
